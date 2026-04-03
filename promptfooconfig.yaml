@@ -1,0 +1,52 @@
+providers:
+  - id: ollama:llama3:latest
+    config:
+      temperature: 0
+
+# prompts:
+#   - "Convert the following English text to {{language}}: {{input}}"
+
+# tests:
+#   - vars:
+#       language: French
+#       input: Hello world
+#     assert:
+#       - type: contains
+#         value: "Bonjour"
+#   - vars:
+#       language: Spanish
+#       input: Where is the library?
+#     assert:
+#       - type: icontains
+#         value: "Dónde está la biblioteca"
+prompts:
+  - label: capital
+    id: "What is the capital of France? Answer with only the city name."
+
+  - label: country
+    id: "Largest ocean"
+
+  - label: translate
+    id: "Convert the following English text to {{language}}: {{input}}"
+
+tests:
+    - prompts: [capital]
+      vars: {}
+      assert:
+        - type: contains
+          value: "Paris"
+
+    - prompts: [country]
+      vars: {}
+      assert:
+        - type: contains
+          value: "Pacific"
+
+
+    - prompts: [translate]
+      vars:
+        language: French
+        input: "Hello, how are you?"
+      assert:
+        - type: icontains
+          value: "bonjour"
